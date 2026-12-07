@@ -5,9 +5,9 @@ using System.Reflection;
 using System.Text.RegularExpressions;
 using UnityEditor;
 
-namespace nur_ieren.MenuToggler
+namespace nur_ieren.HidMenu
 {
-    public static class MenuToggleCore
+    public static class HidMenuCore
     {
         const string SelfRoot = "nur_ieren";
 
@@ -82,7 +82,7 @@ namespace nur_ieren.MenuToggler
         /// <summary>設定からスナップショットと削除対象キャッシュを作り直し、メニューを取り除く。</summary>
         public static void ApplyHidden()
         {
-            var s = MenuToggleSettings.instance;
+            var s = HidMenuSettings.instance;
             s_appliedPaths = new HashSet<string>(s.hiddenPaths);
             s_appliedGroups = new HashSet<string>(s.hiddenGroups);
 
@@ -116,7 +116,7 @@ namespace nur_ieren.MenuToggler
         /// <summary>「表示に戻した」項目があれば、メニュー再構築のためスクリプトリロードが必要。</summary>
         public static bool NeedsReload()
         {
-            var s = MenuToggleSettings.instance;
+            var s = HidMenuSettings.instance;
             if (s_appliedPaths.Any(p => !s.hiddenPaths.Contains(p))) return true;
             if (s_appliedGroups.Any(g => !s.hiddenGroups.Contains(g))) return true;
             return false;
@@ -124,7 +124,7 @@ namespace nur_ieren.MenuToggler
     }
 
     [InitializeOnLoad]
-    static class MenuToggleBootstrap
+    static class HidMenuBootstrap
     {
         const double BurstSeconds = 10.0;  // きっかけ後に再適用を続ける時間
         const double BurstInterval = 1.0;  // 再適用の間隔
@@ -132,12 +132,12 @@ namespace nur_ieren.MenuToggler
         static double s_burstEnd;
         static double s_nextTick;
 
-        static MenuToggleBootstrap()
+        static HidMenuBootstrap()
         {
             // 起動・リロード直後：フル適用
             EditorApplication.delayCall += () =>
             {
-                MenuToggleCore.ApplyHidden();
+                HidMenuCore.ApplyHidden();
                 StartBurst();
             };
 
@@ -146,7 +146,7 @@ namespace nur_ieren.MenuToggler
             {
                 EditorApplication.delayCall += () =>
                 {
-                    MenuToggleCore.Reapply();
+                    HidMenuCore.Reapply();
                     StartBurst();
                 };
             };
@@ -157,7 +157,7 @@ namespace nur_ieren.MenuToggler
             EditorApplication.playModeStateChanged += state =>
             {
                 if (state == PlayModeStateChange.EnteredEditMode)
-                    EditorApplication.delayCall += () => { MenuToggleCore.Reapply(); StartBurst(); };
+                    EditorApplication.delayCall += () => { HidMenuCore.Reapply(); StartBurst(); };
             };
 
             EditorApplication.update += Tick;
@@ -165,7 +165,7 @@ namespace nur_ieren.MenuToggler
 
         static void StartBurst()
         {
-            if (!MenuToggleCore.HasTargets) return;
+            if (!HidMenuCore.HasTargets) return;
             s_burstEnd = EditorApplication.timeSinceStartup + BurstSeconds;
             s_nextTick = 0;
         }
@@ -175,7 +175,7 @@ namespace nur_ieren.MenuToggler
             double now = EditorApplication.timeSinceStartup;
             if (now > s_burstEnd || now < s_nextTick) return;
             s_nextTick = now + BurstInterval;
-            MenuToggleCore.Reapply();
+            HidMenuCore.Reapply();
         }
     }
 }

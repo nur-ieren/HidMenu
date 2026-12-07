@@ -4,19 +4,19 @@ using System.Linq;
 using UnityEditor;
 using UnityEngine;
 
-namespace nur_ieren.MenuToggler
+namespace nur_ieren.HidMenu
 {
-    public class MenuToggleWindow : EditorWindow
+    public class HidMenuWindow : EditorWindow
     {
         SortedDictionary<string, List<string>> _groups;
         readonly Dictionary<string, bool> _foldouts = new Dictionary<string, bool>();
         string _search = "";
         Vector2 _scroll;
 
-        [MenuItem("nur_ieren/Menu Toggler")]
+        [MenuItem("nur_ieren/HidMenu")]
         static void Open()
         {
-            var w = GetWindow<MenuToggleWindow>("Menu Toggler");
+            var w = GetWindow<HidMenuWindow>("HidMenu");
             w.minSize = new Vector2(380, 420);
             w.Show();
         }
@@ -28,14 +28,14 @@ namespace nur_ieren.MenuToggler
 
         void Refresh()
         {
-            _groups = MenuToggleCore.CollectGrouped();
+            _groups = HidMenuCore.CollectGrouped();
         }
 
         void OnGUI()
         {
-            var s = MenuToggleSettings.instance;
+            var s = HidMenuSettings.instance;
 
-            if (!MenuToggleCore.IsRemoveApiAvailable)
+            if (!HidMenuCore.IsRemoveApiAvailable)
             {
                 EditorGUILayout.HelpBox(
                     "このUnityバージョンでは Menu.RemoveMenuItem が見つからず、メニューを隠せません。",
@@ -111,8 +111,8 @@ namespace nur_ieren.MenuToggler
             if (GUILayout.Button("適用", GUILayout.Height(28)))
             {
                 s.SaveSettings();
-                bool reload = MenuToggleCore.NeedsReload();
-                MenuToggleCore.ApplyHidden();
+                bool reload = HidMenuCore.NeedsReload();
+                HidMenuCore.ApplyHidden();
                 if (reload) EditorUtility.RequestScriptReload();
             }
         }
