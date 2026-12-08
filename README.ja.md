@@ -1,4 +1,4 @@
-# MenuToggler
+# HidMenu
 
 [English](README.md)
 
@@ -6,7 +6,7 @@ Unity Editorのメニューバーにあるメニュー項目を、個別また�
 
 ## コンセプト
 
-MenuTogglerは、Unity Editorのメニューバーを整理し、操作性を向上させるために開発されました。
+HidMenuは、Unity Editorのメニューバーを整理し、操作性を向上させるために開発されました。
 
 ツールやパッケージを追加していくとメニュー項目が増え、頻繁に使用する機能を探しにくくなることがあります。
 
@@ -17,8 +17,8 @@ MenuTogglerは、Unity Editorのメニューバーを整理し、操作性を向
 ## 概要
 
 - **Unityバージョン：** 2022.3.22f1
-- **メニュー：** `nur_ieren > Menu Toggler`
-- **設定保存先：** `UserSettings/nur_ieren/MenuToggler.asset`
+- **メニュー：** `nur_ieren > HidMenu`
+- **設定保存先：** `UserSettings/nur_ieren/HidMenu.asset`
 
 ## 機能
 
@@ -39,23 +39,23 @@ MenuTogglerは、Unity Editorのメニューバーを整理し、操作性を向
 
 ## 導入
 
-`Assets/nur_ieren/MenuToggler/` フォルダをUnityプロジェクトにコピーしてください。
+`Assets/nur_ieren/HidMenu/` フォルダをUnityプロジェクトにコピーしてください。
 
 ```text
 Assets/
 └─ nur_ieren/
-   └─ MenuToggler/
-      ├─ nur_ieren.MenuToggler.asmdef
-      ├─ MenuToggleCore.cs
-      ├─ MenuToggleSettings.cs
-      └─ MenuToggleWindow.cs
+   └─ HidMenu/
+      ├─ nur_ieren.HidMenu.asmdef
+      ├─ HidMenuCore.cs
+      ├─ HidMenuSettings.cs
+      └─ HidMenuWindow.cs
 ```
 
 `Assets/Editor/` に配置する必要はありません。付属のEditor専用asmdefによって、プレイヤービルドには含まれません。
 
 ## 使い方
 
-1. Unityのメニューバーから `nur_ieren > Menu Toggler` を開きます。
+1. Unityのメニューバーから `nur_ieren > HidMenu` を開きます。
 2. 登録されているメニューグループの一覧を確認します。
 3. 最上位メニューのチェックを外すと、そのグループに属するすべての項目が非表示になります。グループを展開すれば、個別の項目だけを非表示にすることもできます。
 4. 検索欄を使用して、メニューの名前やパスから項目を絞り込みます。
@@ -88,7 +88,7 @@ Unityには、登録されたメニュー項目を非表示にする公式の公
 設定は以下の場所に保存されます。
 
 ```text
-UserSettings/nur_ieren/MenuToggler.asset
+UserSettings/nur_ieren/HidMenu.asset
 ```
 
 設定ファイルは `Assets/` の外に保存されるため、表示設定の保存によってアセットの再インポートが発生することはありません。
