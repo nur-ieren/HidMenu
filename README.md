@@ -1,4 +1,4 @@
-# MenuToggler
+# HidMenu
 
 [日本語](README.ja.md)
 
@@ -6,7 +6,7 @@ A Unity Editor tool for hiding and restoring menu items in the Unity menu bar.
 
 ## Concept
 
-MenuToggler was created to make navigating the Unity Editor more convenient by reducing clutter in the menu bar.
+HidMenu was created to make navigating the Unity Editor more convenient by reducing clutter in the menu bar.
 
 As more tools and packages are installed, the number of menu items can increase, making it harder to find frequently used commands.
 
@@ -17,8 +17,8 @@ Hidden menu settings are saved locally and automatically reapplied when Unity re
 ## Overview
 
 - **Unity Version:** 2022.3.22f1
-- **Menu:** `nur_ieren > Menu Toggler`
-- **Settings Location:** `UserSettings/nur_ieren/MenuToggler.asset`
+- **Menu:** `nur_ieren > HidMenu`
+- **Settings Location:** `UserSettings/nur_ieren/HidMenu.asset`
 
 ## Features
 
@@ -39,23 +39,23 @@ Hidden menu settings are saved locally and automatically reapplied when Unity re
 
 ## Installation
 
-Copy the `Assets/nur_ieren/MenuToggler/` folder into your Unity project.
+Copy the `Assets/nur_ieren/HidMenu/` folder into your Unity project.
 
 ```text
 Assets/
 └─ nur_ieren/
-   └─ MenuToggler/
-      ├─ nur_ieren.MenuToggler.asmdef
-      ├─ MenuToggleCore.cs
-      ├─ MenuToggleSettings.cs
-      └─ MenuToggleWindow.cs
+   └─ HidMenu/
+      ├─ nur_ieren.HidMenu.asmdef
+      ├─ HidMenuCore.cs
+      ├─ HidMenuSettings.cs
+      └─ HidMenuWindow.cs
 ```
 
 The tool does not need to be placed inside `Assets/Editor/`. The included Editor-only assembly definition ensures that it is excluded from player builds.
 
 ## How to use
 
-1. Open `nur_ieren > Menu Toggler` from the Unity menu bar.
+1. Open `nur_ieren > HidMenu` from the Unity menu bar.
 2. Browse the registered menu groups.
 3. Uncheck a top-level menu group to hide all its menu items, or expand the group and uncheck individual items.
 4. Use the search field to filter menu items by name or path.
@@ -88,7 +88,7 @@ To handle this, the tool automatically reapplies the saved settings:
 Settings are stored in:
 
 ```text
-UserSettings/nur_ieren/MenuToggler.asset
+UserSettings/nur_ieren/HidMenu.asset
 ```
 
 The settings file is stored outside `Assets/`, so saving visibility settings does not trigger asset reimports.
