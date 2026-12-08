@@ -19,6 +19,7 @@ Hidden menu settings are saved locally and automatically reapplied when Unity re
 - **Unity Version:** 2022.3.22f1
 - **Menu:** `nur_ieren > HidMenu`
 - **Settings Location:** `UserSettings/nur_ieren/HidMenu.asset`
+- **Window Language:** Japanese only (button labels are shown in Japanese in this README with English translations)
 
 ## Features
 
@@ -26,7 +27,7 @@ Hidden menu settings are saved locally and automatically reapplied when Unity re
 - **Group-Based Hiding** — Hides or restores all menu items under a top-level menu group, such as `Tools`.
 - **Menu Search** — Filters menu items by their paths using a search field.
 - **Menu Reload** — Rescans registered menu items to detect newly added menus.
-- **Show All** — Restores all hidden menu items and clears the saved visibility settings.
+- **Show All** — Unchecks all hidden menu items so they can be restored and the saved visibility settings reset.
 - **Persistent Settings** — Saves hidden menu paths and groups locally using Unity's `ScriptableSingleton`.
 - **Automatic Reapplication** — Reapplies hidden settings after assembly reloads, project changes, and returning to Edit Mode.
 - **Repeated Reapplication** — Continues applying hidden settings once per second for 10 seconds after certain Unity events to catch menus rebuilt in multiple stages.
@@ -51,21 +52,23 @@ Assets/
       └─ HidMenuWindow.cs
 ```
 
-The tool does not need to be placed inside `Assets/Editor/`. The included Editor-only assembly definition ensures that it is excluded from player builds.
+The tool does not need to be placed inside `Assets/Editor/`. The included Editor-only assembly definition ensures that it is excluded from player builds. Keep the asmdef together with the C# files; without it, the scripts would be included in player builds and fail to compile.
 
 ## How to use
 
+The HidMenu window is currently displayed in Japanese. Button labels below are given in Japanese with English translations.
+
 1. Open `nur_ieren > HidMenu` from the Unity menu bar.
 2. Browse the registered menu groups.
-3. Uncheck a top-level menu group to hide all its menu items, or expand the group and uncheck individual items.
+3. Uncheck a top-level menu group's `表示` (Show) toggle to hide all its menu items, or expand the group and uncheck individual items. While a group is hidden, its individual item toggles are disabled.
 4. Use the search field to filter menu items by name or path.
-5. If you have added new scripts or tools, click `Reload` to refresh the menu list.
-6. Click `Apply` to apply the selected visibility settings.
+5. If you have added new scripts or tools, click `再読込` (Reload) to refresh the menu list.
+6. Click `適用` (Apply) to save and apply the selected visibility settings.
 
    - Newly hidden menu items are removed immediately.
    - If any previously hidden items are restored, Unity reloads the scripts to rebuild the menu structure.
 
-To restore all hidden menu items and reset the settings, click `Show All`.
+To restore all hidden menu items and reset the settings, click `全て表示` (Show All) to uncheck everything, then click `適用` (Apply). The settings are saved and the menus are rebuilt when Apply is pressed.
 
 The `nur_ieren` menu group is excluded from the list and cannot be hidden.
 
@@ -97,7 +100,7 @@ The settings file is stored outside `Assets/`, so saving visibility settings doe
 
 - This tool changes the visibility of Unity Editor menu items only. It does not delete or modify the tools, scripts, or assets associated with them.
 - Only menus registered through `[MenuItem]` attributes are collected. Internal Unity menu items such as `File > New Scene` are not supported.
-- Validation menu items, `CONTEXT/` menu items, and internal menu paths are excluded from the list.
+- Validation menu items, `CONTEXT/` menu items, internal menu paths, and menu paths without a `/` are excluded from the list.
 - The `nur_ieren` menu group is protected and cannot be hidden.
 - Menu removal relies on Unity's internal `Menu.RemoveMenuItem` method. Changes to Unity's internal implementation may affect compatibility with other Unity versions.
 - Hidden menu items may briefly reappear after a reload or import while Unity rebuilds its menu structure.
@@ -118,4 +121,4 @@ This project is distributed under the [PolyForm Noncommercial License 1.0.0](htt
 - When redistributing this software, you must include a copy of the license terms (or the URL above) and the following `Required Notice` line.
 - This is a source-available license, not an open-source license as defined by the Open Source Initiative (OSI).
 
-`Required Notice: Copyright (c) 2026 vor_ges and nur_ieren`
+`Required Notice: Copyright (C) 2026 vor_ges and nur_ieren`
