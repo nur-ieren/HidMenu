@@ -108,6 +108,7 @@ namespace nur_ieren.HidMenu
                 "表示に戻す場合のみ、メニュー再構築のためスクリプトが再読込されます。",
                 MessageType.Info);
 
+            using (new EditorGUI.DisabledScope(!HidMenuCore.IsRemoveApiAvailable))
             if (GUILayout.Button("適用", GUILayout.Height(28)))
             {
                 s.SaveSettings();

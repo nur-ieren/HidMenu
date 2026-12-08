@@ -16,7 +16,7 @@ HidMenuは、Unity Editorのメニューバーを整理し、操作性を向上�
 
 ## 概要
 
-- **Unityバージョン：** 2022.3.22f1
+- **Unityバージョン：** 6000.0.67f1
 - **メニュー：** `nur_ieren > HidMenu`
 - **設定保存先：** `UserSettings/nur_ieren/HidMenu.asset`
 
@@ -35,7 +35,7 @@ HidMenuは、Unity Editorのメニューバーを整理し、操作性を向上�
 
 ## 動作要件
 
-- Unity 2022.3.22f1（本ツールの開発時の想定バージョン）
+- Unity 6000.0.67f1
 
 ## 導入
 

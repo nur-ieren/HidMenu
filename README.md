@@ -16,7 +16,7 @@ Hidden menu settings are saved locally and automatically reapplied when Unity re
 
 ## Overview
 
-- **Unity Version:** 2022.3.22f1
+- **Unity Version:** 6000.0.67f1
 - **Menu:** `nur_ieren > HidMenu`
 - **Settings Location:** `UserSettings/nur_ieren/HidMenu.asset`
 - **Window Language:** Japanese only (button labels are shown in Japanese in this README with English translations)
@@ -36,7 +36,7 @@ Hidden menu settings are saved locally and automatically reapplied when Unity re
 
 ## Requirements
 
-- Unity 2022.3.22f1 (the version this tool was developed for)
+- Unity 6000.0.67f1
 
 ## Installation
 
