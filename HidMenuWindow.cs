@@ -13,7 +13,7 @@ namespace nur_ieren.HidMenu
         string _search = "";
         Vector2 _scroll;
 
-        [MenuItem("nur_ieren/HidMenu")]
+        [MenuItem("nur_ieren/HidMenu", false, 1071)]
         static void Open()
         {
             var w = GetWindow<HidMenuWindow>("HidMenu");
