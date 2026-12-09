@@ -4,73 +4,31 @@
 
 A Unity Editor tool for hiding and restoring menu items in the Unity menu bar.
 
-## Concept
-
-HidMenu was created to make navigating the Unity Editor more convenient by reducing clutter in the menu bar.
-
-As more tools and packages are installed, the number of menu items can increase, making it harder to find frequently used commands.
-
-This tool allows you to hide individual menu items or entire top-level menu groups without removing the corresponding tools or modifying their files.
-
-Hidden menu settings are saved locally and automatically reapplied when Unity rebuilds its menus.
-
 ## Overview
 
 - **Unity Version:** 6000.0.67f1
-- **Menu:** `nur_ieren > HidMenu`
-- **Settings Location:** `UserSettings/nur_ieren/HidMenu.asset`
-- **Window Language:** Japanese only (button labels are shown in Japanese in this README with English translations)
 
 ## Features
 
-- **Individual Menu Hiding** — Hides or restores individual menu items.
-- **Group-Based Hiding** — Hides or restores all menu items under a top-level menu group, such as `Tools`.
-- **Menu Search** — Filters menu items by their paths using a search field.
-- **Menu Reload** — Rescans registered menu items to detect newly added menus.
-- **Show All** — Unchecks all hidden menu items so they can be restored and the saved visibility settings reset.
-- **Persistent Settings** — Saves hidden menu paths and groups locally using Unity's `ScriptableSingleton`.
-- **Automatic Reapplication** — Reapplies hidden settings after assembly reloads, project changes, and returning to Edit Mode.
-- **Repeated Reapplication** — Continues applying hidden settings once per second for 10 seconds after certain Unity events to catch menus rebuilt in multiple stages.
-- **Protected Menu Group** — Excludes the `nur_ieren` menu group from the list and prevents it from being hidden.
-- **Shortcut Normalization** — Removes shortcut key notation from menu paths when displaying and matching them.
-
-## Requirements
-
-- Unity 6000.0.67f1
-
-## Installation
-
-Copy the `Assets/nur_ieren/HidMenu/` folder into your Unity project.
-
-```text
-Assets/
-└─ nur_ieren/
-   └─ HidMenu/
-      ├─ nur_ieren.HidMenu.asmdef
-      ├─ HidMenuCore.cs
-      ├─ HidMenuSettings.cs
-      └─ HidMenuWindow.cs
-```
-
-The tool does not need to be placed inside `Assets/Editor/`. The included Editor-only assembly definition ensures that it is excluded from player builds. Keep the asmdef together with the C# files; without it, the scripts would be included in player builds and fail to compile.
+- **Hide menu items** — Hides or restores individual menu items or groups such as `Tools`.
+- **Menu search** — Filters the list by menu name or path.
+- **Menu reload** — Reflects newly added menu items in the list.
+- **Save settings** — Stores hidden menus and groups locally.
+- **Automatic reapplication** — Reapplies hidden settings after assembly reloads or returning to Edit Mode.
+- **Protected menu group** — Excludes `nur_ieren` from the list and hiding targets.
 
 ## How to use
 
-The HidMenu window is currently displayed in Japanese. Button labels below are given in Japanese with English translations.
+1. Copy the files in this repository to `Assets/nur_ieren/HidMenu` in your Unity project.
+2. Open `nur_ieren > HidMenu` from the Unity menu bar.
+3. Uncheck the `表示` (Show) toggle for a top-level menu to hide every item in that group.
+4. Click `適用` (Apply) to save and apply the visibility settings.
 
-1. Open `nur_ieren > HidMenu` from the Unity menu bar.
-2. Browse the registered menu groups.
-3. Uncheck a top-level menu group's `表示` (Show) toggle to hide all its menu items, or expand the group and uncheck individual items. While a group is hidden, its individual item toggles are disabled.
-4. Use the search field to filter menu items by name or path.
-5. If you have added new scripts or tools, click `再読込` (Reload) to refresh the menu list.
-6. Click `適用` (Apply) to save and apply the selected visibility settings.
-
-   - Newly hidden menu items are removed immediately.
-   - If any previously hidden items are restored, Unity reloads the scripts to rebuild the menu structure.
-
-To restore all hidden menu items and reset the settings, click `全て表示` (Show All) to uncheck everything, then click `適用` (Apply). The settings are saved and the menus are rebuilt when Apply is pressed.
-
-The `nur_ieren` menu group is excluded from the list and cannot be hidden.
+   - Use the search field to filter menu items by name or path.
+   - After adding new scripts or tools, click `再読込` (Reload) to update the menu list.
+   - Newly hidden items are removed immediately.
+   - When restoring previously hidden items, Unity reloads scripts so it can rebuild the menu structure.
+   - The `nur_ieren` menu group is not displayed and cannot be hidden.
 
 ## How it works
 
@@ -87,12 +45,6 @@ To handle this, the tool automatically reapplies the saved settings:
 - **Project changes:** Starts the reapplication process when the project changes, such as after asset imports.
 - **Returning to Edit Mode:** Reapplies hidden settings when exiting Play Mode and returning to Edit Mode.
 - **Repeated application:** After these events, the tool attempts to remove hidden menu items once per second for 10 seconds to catch menus that are rebuilt asynchronously or in multiple stages.
-
-Settings are stored in:
-
-```text
-UserSettings/nur_ieren/HidMenu.asset
-```
 
 The settings file is stored outside `Assets/`, so saving visibility settings does not trigger asset reimports.
 
