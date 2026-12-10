@@ -8,6 +8,8 @@ A Unity Editor tool for hiding and restoring menu items in the Unity menu bar.
 
 - **Unity Version:** 6000.0.67f1
 
+The HidMenu window UI is in Japanese only. Button names below are given in Japanese with an English gloss.
+
 ## Features
 
 - **Hide menu items** — Hides or restores individual menu items or groups such as `Tools`.
@@ -24,6 +26,8 @@ A Unity Editor tool for hiding and restoring menu items in the Unity menu bar.
 3. Uncheck the `表示` (Show) toggle for a top-level menu to hide every item in that group.
 4. Click `適用` (Apply) to save and apply the visibility settings.
 
+   - While a group is hidden, the individual toggles inside it cannot be changed. Show the group again first if you need to change individual items.
+   - `全て表示` (Show All) clears every hidden setting and, on its own, saves the settings and restores the menus (including the script reload needed to rebuild them). You do not need to click `適用` afterwards.
    - Use the search field to filter menu items by name or path.
    - After adding new scripts or tools, click `再読込` (Reload) to update the menu list.
    - Newly hidden items are removed immediately.

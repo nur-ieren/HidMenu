@@ -1,5 +1,7 @@
+using System;
 using System.Collections.Generic;
 using UnityEditor;
+using UnityEngine;
 
 namespace nur_ieren.HidMenu
 {
@@ -15,7 +17,14 @@ namespace nur_ieren.HidMenu
 
         public void SaveSettings()
         {
-            Save(true);
+            try
+            {
+                Save(true);
+            }
+            catch (Exception e)
+            {
+                Debug.LogWarning("[HidMenu] 設定の保存に失敗: " + e.Message);
+            }
         }
     }
 }

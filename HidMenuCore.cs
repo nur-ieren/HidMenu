@@ -4,6 +4,7 @@ using System.Linq;
 using System.Reflection;
 using System.Text.RegularExpressions;
 using UnityEditor;
+using UnityEngine;
 
 namespace nur_ieren.HidMenu
 {
@@ -34,8 +35,17 @@ namespace nur_ieren.HidMenu
 
         public static string TopLevel(string path)
         {
+            if (string.IsNullOrEmpty(path)) return string.Empty;
             int i = path.IndexOf('/');
             return i < 0 ? path : path.Substring(0, i);
+        }
+
+        // 設定アセットが破損・手編集されてリストが null や null 要素を含む場合に備える
+        static List<string> SafeList(List<string> list)
+        {
+            return list == null
+                ? new List<string>()
+                : list.Where(p => !string.IsNullOrEmpty(p)).ToList();
         }
 
         static bool IsProtected(string path)
@@ -47,21 +57,36 @@ namespace nur_ieren.HidMenu
         public static SortedDictionary<string, List<string>> CollectGrouped()
         {
             var set = new SortedSet<string>(StringComparer.Ordinal);
-            foreach (var method in TypeCache.GetMethodsWithAttribute<MenuItem>())
+            try
             {
-                foreach (var obj in method.GetCustomAttributes(typeof(MenuItem), false))
+                foreach (var method in TypeCache.GetMethodsWithAttribute<MenuItem>())
                 {
-                    var attr = (MenuItem)obj;
-                    if (attr.validate) continue;
-                    var raw = attr.menuItem;
-                    if (string.IsNullOrEmpty(raw)) continue;
-                    if (raw.StartsWith("internal:", StringComparison.Ordinal)) continue;
-                    if (raw.StartsWith("CONTEXT/", StringComparison.Ordinal)) continue;
-                    var p = Normalize(raw);
-                    if (string.IsNullOrEmpty(p) || p.IndexOf('/') < 0) continue;
-                    if (IsProtected(p)) continue;
-                    set.Add(p);
+                    try
+                    {
+                        foreach (var obj in method.GetCustomAttributes(typeof(MenuItem), false))
+                        {
+                            var attr = (MenuItem)obj;
+                            if (attr.validate) continue;
+                            var raw = attr.menuItem;
+                            if (string.IsNullOrEmpty(raw)) continue;
+                            if (raw.StartsWith("internal:", StringComparison.Ordinal)) continue;
+                            if (raw.StartsWith("CONTEXT/", StringComparison.Ordinal)) continue;
+                            var p = Normalize(raw);
+                            if (string.IsNullOrEmpty(p) || p.IndexOf('/') < 0) continue;
+                            if (IsProtected(p)) continue;
+                            set.Add(p);
+                        }
+                    }
+                    catch (Exception e)
+                    {
+                        // 1つのメソッドの属性取得に失敗しても収集全体は止めない
+                        Debug.LogWarning("[HidMenu] メニュー項目の収集に失敗: " + e.Message);
+                    }
                 }
+            }
+            catch (Exception e)
+            {
+                Debug.LogWarning("[HidMenu] メニュー項目の収集に失敗: " + e.Message);
             }
 
             var result = new SortedDictionary<string, List<string>>(StringComparer.Ordinal);
@@ -82,20 +107,32 @@ namespace nur_ieren.HidMenu
         /// <summary>設定からスナップショットと削除対象キャッシュを作り直し、メニューを取り除く。</summary>
         public static void ApplyHidden()
         {
-            var s = HidMenuSettings.instance;
-            s_appliedPaths = new HashSet<string>(s.hiddenPaths);
-            s_appliedGroups = new HashSet<string>(s.hiddenGroups);
-
-            var targets = new HashSet<string>(s.hiddenPaths);
-            if (s.hiddenGroups.Count > 0)
+            // 起動時適用で例外が出ても、後続の処理(バースト開始等)が止まらないようにする
+            try
             {
-                foreach (var kv in CollectGrouped())
+                var s = HidMenuSettings.instance;
+                var hiddenPaths = SafeList(s.hiddenPaths);
+                var hiddenGroups = SafeList(s.hiddenGroups);
+
+                var targets = new HashSet<string>(hiddenPaths);
+                if (hiddenGroups.Count > 0)
                 {
-                    if (!s.hiddenGroups.Contains(kv.Key)) continue;
-                    foreach (var p in kv.Value) targets.Add(p);
+                    foreach (var kv in CollectGrouped())
+                    {
+                        if (!hiddenGroups.Contains(kv.Key)) continue;
+                        foreach (var p in kv.Value) targets.Add(p);
+                    }
                 }
+
+                s_appliedPaths = new HashSet<string>(hiddenPaths);
+                s_appliedGroups = new HashSet<string>(hiddenGroups);
+                s_targets = targets.Where(p => !IsProtected(p)).ToList();
             }
-            s_targets = targets.Where(p => !IsProtected(p)).ToList();
+            catch (Exception e)
+            {
+                Debug.LogWarning("[HidMenu] 非表示設定の適用に失敗: " + e.Message);
+                return;
+            }
 
             Reapply();
         }
@@ -116,9 +153,18 @@ namespace nur_ieren.HidMenu
         /// <summary>「表示に戻した」項目があれば、メニュー再構築のためスクリプトリロードが必要。</summary>
         public static bool NeedsReload()
         {
-            var s = HidMenuSettings.instance;
-            if (s_appliedPaths.Any(p => !s.hiddenPaths.Contains(p))) return true;
-            if (s_appliedGroups.Any(g => !s.hiddenGroups.Contains(g))) return true;
+            try
+            {
+                var s = HidMenuSettings.instance;
+                var hiddenPaths = SafeList(s.hiddenPaths);
+                var hiddenGroups = SafeList(s.hiddenGroups);
+                if (s_appliedPaths.Any(p => !hiddenPaths.Contains(p))) return true;
+                if (s_appliedGroups.Any(g => !hiddenGroups.Contains(g))) return true;
+            }
+            catch (Exception e)
+            {
+                Debug.LogWarning("[HidMenu] 再読込要否の判定に失敗: " + e.Message);
+            }
             return false;
         }
     }

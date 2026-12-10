@@ -28,12 +28,35 @@ namespace nur_ieren.HidMenu
 
         void Refresh()
         {
-            _groups = HidMenuCore.CollectGrouped();
+            try
+            {
+                _groups = HidMenuCore.CollectGrouped();
+            }
+            catch (Exception e)
+            {
+                // 失敗しても _groups を null のままにせず、OnGUI で例外にならないようにする
+                Debug.LogWarning("[HidMenu] メニュー一覧の取得に失敗: " + e.Message);
+                _groups = new SortedDictionary<string, List<string>>(StringComparer.Ordinal);
+            }
+        }
+
+        // 「適用」と「全て表示」で共通の保存・再適用・再読込の経路
+        void ApplySettings()
+        {
+            var s = HidMenuSettings.instance;
+            s.SaveSettings();
+            bool reload = HidMenuCore.NeedsReload();
+            HidMenuCore.ApplyHidden();
+            if (reload) EditorUtility.RequestScriptReload();
         }
 
         void OnGUI()
         {
             var s = HidMenuSettings.instance;
+            // 設定アセットが破損・手編集されてリストが null でも描画で落ちないようにする
+            if (s.hiddenPaths == null) s.hiddenPaths = new List<string>();
+            if (s.hiddenGroups == null) s.hiddenGroups = new List<string>();
+            if (_groups == null) Refresh();
 
             if (!HidMenuCore.IsRemoveApiAvailable)
             {
@@ -49,8 +72,10 @@ namespace nur_ieren.HidMenu
                     Refresh();
                 if (GUILayout.Button("全て表示", EditorStyles.toolbarButton, GUILayout.Width(60)))
                 {
+                    // チェックを全て外すだけでなく、保存・再表示の反映までその場で行う
                     s.hiddenPaths.Clear();
                     s.hiddenGroups.Clear();
+                    ApplySettings();
                 }
             }
 
@@ -105,16 +130,14 @@ namespace nur_ieren.HidMenu
 
             EditorGUILayout.HelpBox(
                 "チェックを外したメニューが非表示になります。\n" +
-                "表示に戻す場合のみ、メニュー再構築のためスクリプトが再読込されます。",
+                "表示に戻す場合のみ、メニュー再構築のためスクリプトが再読込されます。\n" +
+                "「全て表示」は、保存と再表示の反映までその場で行われます。",
                 MessageType.Info);
 
             using (new EditorGUI.DisabledScope(!HidMenuCore.IsRemoveApiAvailable))
             if (GUILayout.Button("適用", GUILayout.Height(28)))
             {
-                s.SaveSettings();
-                bool reload = HidMenuCore.NeedsReload();
-                HidMenuCore.ApplyHidden();
-                if (reload) EditorUtility.RequestScriptReload();
+                ApplySettings();
             }
         }
     }
