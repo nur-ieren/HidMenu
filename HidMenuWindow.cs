@@ -18,7 +18,6 @@ namespace nur_ieren.HidMenu
         {
             var w = GetWindow<HidMenuWindow>("HidMenu");
             w.minSize = new Vector2(380, 420);
-            w.Show();
         }
 
         void OnEnable()
@@ -56,7 +55,6 @@ namespace nur_ieren.HidMenu
             // 設定アセットが破損・手編集されてリストが null でも描画で落ちないようにする
             if (s.hiddenPaths == null) s.hiddenPaths = new List<string>();
             if (s.hiddenGroups == null) s.hiddenGroups = new List<string>();
-            if (_groups == null) Refresh();
 
             if (!HidMenuCore.IsRemoveApiAvailable)
             {
